@@ -1,0 +1,33 @@
+<dialog id="mc" aria-labelledby="mcTitle">
+  <div class="mcRow"><h2 id="mcTitle">MembCheck</h2><b id="mcPlace"></b><div class="buttons switch"><button id="plotBack" class="active" aria-pressed="true">Point</button><button id="mcExplore" aria-pressed="false">Plots</button></div><button id="mcClose" autofocus>Close ×</button></div>
+  <div id="pointHost">
+  <div class="mcRow">
+    <label>Cell <input id="mcId" type="number" min="1" step="1"></label>
+    <select id="mcPoint" aria-label="Integration point"><option>1 · Lower left</option><option>2 · Upper left</option><option>3 · Lower right</option><option>4 · Upper right</option></select>
+    <button id="mcRamp">Replay local ramp</button><span id="mcPath"></span>
+  </div>
+  <details><summary id="mcProps">Reinforcement &amp; panel settings</summary>
+    <div id="mcLayers"></div>
+    <div class="mcRow" id="mcSettings">
+      <label>Crack spacing X <input type="number" id="mcX" value="150" min="0.01" step="any"></label>
+      <label>Y <input type="number" id="mcY" value="150" min="0.01" step="any"></label>
+      <label>Aggregate <input type="number" id="mcAgg" value="19" min="0" step="any"></label>
+      <label>Bond <input type="number" id="mcBond" value="100" min="0.01" step="any"></label> mm
+    </div>
+  </details>
+  <div id="mcError" role="alert"></div>
+  <div id="mcBody">
+    <div id="mcTimeline">
+      <div class="mcRow"><select id="mcMetric" aria-label="History quantity"></select><button id="mcPlay">Play</button><input type="range" min="0" step="1" id="mcTime" aria-label="Load step"><b id="mcFactor"></b></div>
+      <div id="mcChart"></div>
+    </div>
+    <div id="mcStrain"></div>
+    <div id="mcTable"></div>
+    <div class="mcNote">MPa except width w in mm. Steel stresses are peak by direction for Frame, average for MCFT and at the crack for CMM and CSFM. Bold orange marks |σs| ≥ fy.</div>
+    <div class="mcRow"><h3>Mohr circles &amp; crack</h3><select id="mcModel" aria-label="Detail model"></select><span id="mcCrack"></span></div>
+    <div id="mcMohr"></div>
+    <div class="mcNote">✓ Equilibrium model. Other rows replay its strains. Panel edits take effect in coupled solves on close. CMM and CSFM use MembCheck’s simplified laws.</div>
+  </div>
+  </div>
+  <div id="plotHost" hidden></div>
+</dialog>

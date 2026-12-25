@@ -1,0 +1,43 @@
+
+#mc{width:min(940px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;padding:14px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--shade);color:var(--ink);font-size:13px}
+#mc::backdrop{background:#03182899}
+#mc .mcRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#mc h2,#mc h3{margin:0;color:var(--teal)}
+#mcClose{margin-left:auto}
+#mc input[type=number]{width:75px}
+#mc label{display:flex;align-items:center;gap:5px;margin:0}
+#mcTime{flex:1;min-width:100px;accent-color:var(--teal)}
+#mc summary{cursor:pointer;color:var(--teal);padding:6px 0}
+#mc details{border-block:1px solid var(--rule);margin:10px 0}
+#mc svg{display:block;width:100%;background:transparent;color:var(--ink)}
+#mc svg text{fill:currentColor;font:12px var(--mono)}
+#mcMohr{display:grid;grid-template-columns:repeat(3,1fr)}
+#mcStrain{background:var(--soft);padding:9px;font:13px var(--mono);margin:8px 0;line-height:1.6}
+#mc .mcNote,#mcPath,#mcLayers{font-size:12px;line-height:1.5;color:var(--muted)}
+#mc .mcNote{margin:6px 0 12px}
+#mcError,#mc strong{color:var(--orange);font-weight:700}
+#mc .scroll{overflow:auto}
+#mc td,#mc th{white-space:nowrap;font-size:12px;padding:7px}
+#mc td:first-child{text-align:left}
+#mc [hidden]{display:none}
+#mcLocal,#mcWhole{color:var(--teal);border-color:var(--teal)}
+@media(max-width:650px){#mc{padding:8px}#mcMohr{grid-template-columns:1fr 1fr}#mcChart svg{min-width:540px}#mcChart{overflow:auto}}
+
+#redistribution{min-width:0}
+#comparisonDiagram{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+#comparisonDiagram div{flex:1 1 112px;max-width:180px;text-align:center;font-size:12px}
+#comparisonDiagram svg{width:100%;display:block}
+#forceTable td,#forceTable th{font-size:12px;white-space:nowrap;padding:6px 8px}
+#forceTable small{color:var(--teal)}
+#materialModel .note,#comparisonStatus{margin-top:6px}
+
+#mc>.mcRow .switch{margin-left:auto}
+#mc.plots[open]{box-sizing:border-box;width:min(1320px,98vw);height:96dvh;max-height:96dvh;max-width:98vw;overflow:hidden;padding:0;display:flex;flex-direction:column}
+#mc.plots>.mcRow{padding:0 12px}
+#plotHost{flex:1;min-height:0}
+#plotHost iframe{display:block;border:0;width:100%;height:100%}
+#mcClose{margin-left:0}
+#openingCurve svg{width:100%;display:block}
+#openingCurve circle{cursor:pointer}
+
+@media(max-width:560px){#mc.plots #mcTitle{display:none}#mc>.mcRow .switch{margin-left:0}#mcClose{margin-left:auto}#mc.plots>.mcRow{gap:5px;padding:0 8px}#mc.plots .switch button{padding:7px}}

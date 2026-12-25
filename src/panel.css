@@ -1,0 +1,22 @@
+
+main.curvesOnly{grid-template-columns:minmax(0,1fr);max-width:1090px}
+.bar{height:auto;padding:9px 0;flex-wrap:wrap}
+main{padding-top:10px}
+h1{font-size:20px}
+#origin{display:block;margin:6px 0}
+#summary:has(div:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
+#summary b{font-size:17px}
+#plot,#studyPlot{height:clamp(225px,31vh,360px)}
+.dark{color-scheme:dark;--ink:#e3edf6;--teal:#51d9c5;--orange:#ffab73;--line:#385467;--muted:#aac3ce;background:#102331}
+.dark :is(aside,article,button,select,input){background:#192f40;border-color:var(--line)}
+.dark .cmm{color:#b7a3fa}
+.dark .csfm{color:#6bc6ff}
+.dark #tabs button:hover,.dark button:hover{background:#285064}
+.dark svg line[stroke="#e7eded"],.dark svg line[stroke="#dfe8e6"]{stroke:#304659}
+.dark figure svg [stroke="#16343e"]{stroke:#ffc163}
+.dark figure svg circle[fill="#16343e"]{fill:#ffc163}
+.dark figure svg rect[fill="#f2f7f6"]{fill:#152939}
+@media(max-width:570px){.bar{gap:4px}.bar button{padding:6px;font-size:12px}#open{margin-left:0}#summary:has(div:nth-child(4)){grid-template-columns:1fr 1fr}}
+
+header:not(:has(button:not([hidden]))){display:none}
+.head.title>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
