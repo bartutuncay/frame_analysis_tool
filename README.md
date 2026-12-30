@@ -1,8 +1,15 @@
 # ConcreteFrame + MembCheck
 
-An offline browser tool for studying reinforced concrete frames. Open [docs/index.html](docs/index.html) directly or serve the docs directory using GitHub Pages. No installation or server is required.
+ConcreteFrame is an offline browser tool for studying seismic loads, force redistribution and cracking in reinforced concrete frames. It compares five membrane models under the same loading conditions.
 
-Select **Frame & details** for the elastic and capacity actions, **Reinforcement** for bar layouts, and **Plan & spectrum** for directional frame inputs. **Whole frame** runs a connected, monotonic membrane pushover with a replayable load sequence. Projects can be saved and reopened as JSON.
+Download [index.html](docs/index.html) and open it in a browser. Use **Project** to save and reopen models as JSON files.
+
+| View | What you can do |
+| --- | --- |
+| **Whole frame** | Replay a pushover, compare force redistribution and study mesh and load-step sensitivity. |
+| **Frame & details** | Compare elastic and capacity-design actions in joints, beams and columns. |
+| **Reinforcement** | Inspect bar layouts, sections and reinforcement schedules. |
+| **Plan & spectrum** | Define the frame layout and seismic loading in each direction. |
 
 The examples use simplified material and hinge models. The frame study uses the 2014 spectrum convention and historical SIA 262 guidance. Mesh-sensitive local limits and loss of convergence do not establish collapse or code compliance.
 
@@ -24,7 +31,7 @@ The [default results](sensitivity.csv) include 25 onset runs plus three CMM path
 
 The upstream tension chord law for positive axial strain e uses a transfer increment limited by both 0.5 × chord ratio × fct × (1−ρ)/ρ and Ec × e × (1−ρ)/ρ, then caps the sum with Es × e at fy. At the default first CMM event, ρ = 0.262%, mean strain = 41.87 microstrain and Es × e = 8.37 MPa. Projecting the chord multiplies 0.67 by 2.149. This gives enough transfer to reach the 500 MPa crack stress cap. At identical strains the fixed 0.67 CSFM ratio gives 378.49 MPa. This isolates the local chord effect. The independent whole-frame solutions also change the strains. The mean strain threshold is a separate common diagnostic. No crack event by itself establishes a member mechanism.
 
-The app loads precomputed results only for matching inputs. Recalculate to rerun them. CSV load factors from the browser use 1 = 100% E. The bundled CSV labels percentage columns explicitly. Missing thresholds are blank. Use `node study.mjs --solve` then `node build.mjs` to refresh both the samples and the offline tool after solver changes. Use `node study.mjs` alone to regenerate the CSV from saved values.
+The app shows precomputed results only when the inputs match. Select **Recalculate** to run the study again. In browser CSV exports, a load factor of 1 represents 100% E. The [default results](sensitivity.csv) use percentages. Blank cells indicate thresholds that the solver did not observe.
 
 ## Crack width and plots
 
@@ -38,8 +45,9 @@ The app loads precomputed results only for matching inputs. Recalculate to rerun
 
 Click a cell in a joint, beam, column or whole-frame field. Outside the crack map the quadrant sets the Gauss point. In stress views the **MembCheck** button picks the point of highest absolute steel stress in the displayed mesh. Switch the cell number or integration point in the dialog. Global X is right and Y is up.
 
-- **Phase 1** shows strain, total stress, concrete principal stresses, steel response, Mohr circles and crack checks. Expand the reinforcement row to see each contributing layer and edit spacing, aggregate and bond inputs in mm. These settings are included in project JSON.
-- **Phase 2** compares MCFT 1987, MCFT 2014, simplified CMM and simplified CSFM. In **Whole frame**, play or scrub the accepted path starting at gravity. In local views, the initial snapshot starts with zero history. **Replay local ramp** independently solves 20 increments of all local actions together, including gravity. It stops at the last converged increment. This path can differ from the snapshot. Elastic and capacity cases are independent.
+The **Point** view shows strains, total stresses, principal concrete stresses, steel response, Mohr circles and crack checks. Expand the reinforcement row to inspect each layer and edit crack spacing, aggregate size and bond parameters in mm. The project file retains these settings.
+
+In **Whole frame**, use the slider to follow the converged load sequence starting at gravity. Local snapshots start with zero history. **Replay local ramp** scales all local actions together, including gravity, over 20 increments. It stops at the last converged increment. This loading path can produce a different response from the snapshot. Elastic and capacity cases are independent.
 
 ## Interpretation
 
@@ -51,20 +59,6 @@ A steel event means absolute steel stress reaches yield (average for MCFT, crack
 
 The adapter passes unit strains and engineering shear, sums the cell-weighted steel ratios separately along each axis, and uses MPa and mm. It adopts the frame peak strain 2fc/E and steel yield strength. Zero frame tensile strength selects each MembCheck model’s default tensile strength. Spacing, aggregate and bond are comparison assumptions, independent of bar pitch. A dash denotes an absent layer or unavailable quantity. The frame uses its own hardening and tension stiffening. The comparisons use the upstream steel laws. Crack widths and local stresses are model estimates. See [MembCheck methods](vendor/membcheck/METHODS.md).
 
-## Repository
+## Attribution
 
-The tag `frame-only` preserves the standalone frame tool. The tag `membcheck-phases-1-2` preserves the replay-only integration. The coupled tool is on `main`. To publish with GitHub Pages, select the main branch and the /docs directory. No build service is required.
-
-Edit the frame and inspector sources in `src/`. Rebuild with Node.js 22 or later, without dependencies.
-
-```sh
-node build.mjs
-node build.mjs --check
-node test.mjs
-```
-
-Tests compare direct and incremental local solutions, check per-model history and verify the material Jacobian, committed history, replay, reconstructed stresses and support force balance. They do not validate the engineering models against experiments.
-
-The unmodified material and crack routines come from [MembCheck](https://github.com/bartutuncay/MembCheck). Their readable source is embedded in the offline page and kept alongside the [notice](vendor/membcheck/NOTICE) and [MPL-2.0 license](vendor/membcheck/LICENSE). The upstream packaging notes describe the standalone MembCheck distribution.
-
-The release also bundles the MembCheck browser solver, panel diagrams and studies. The embedded app, study view and markup have been adapted for the frame path. Their editable source is under `vendor/membcheck` with integration code under `src`. The parent HTML is built offline and contains all runtime dependencies.
+ConcreteFrame uses [MembCheck](https://github.com/bartutuncay/MembCheck) for membrane analysis, crack calculations and panel plots. The MembCheck components are covered by the [Mozilla Public License 2.0](vendor/membcheck/LICENSE). See the [copyright notice](vendor/membcheck/NOTICE).
